@@ -1,0 +1,39 @@
+@import '@fontsource/noto-serif/cyrillic-700.css';
+@import '@fontsource/noto-serif/latin-700.css';
+@import '@fontsource/noto-sans/cyrillic-400.css';
+@import '@fontsource/noto-sans/latin-400.css';
+@import '@fontsource/noto-sans/cyrillic-600.css';
+@import '@fontsource/noto-sans/latin-600.css';
+@import '@fontsource/noto-sans/cyrillic-700.css';
+@import '@fontsource/noto-sans/latin-700.css';
+@import '@fontsource/jetbrains-mono/cyrillic-500.css';
+@import '@fontsource/jetbrains-mono/latin-500.css';
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Noto Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    --color-ink: #121212;
+    --color-paper: #efebe3;
+    --color-sand: #f6f3ec;
+    --color-line: #1f1f1f;
+}
+
+@layer components {
+    .label-mono { @apply font-mono text-xs uppercase tracking-[0.18em] text-stone-500; }
+    .btn-dark { @apply inline-flex items-center gap-2 bg-ink px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-white hover:bg-stone-800 disabled:opacity-50; }
+    .btn-light { @apply inline-flex items-center gap-2 border border-ink bg-white px-5 py-2.5 text-sm font-bold uppercase tracking-wider text-ink hover:bg-sand; }
+    .pill-code { @apply inline-block rounded-full bg-ink px-3 py-1 font-mono text-xs font-bold text-white; }
+    .field { @apply mt-1 block w-full border border-stone-400 bg-sand px-3 py-2 text-base focus:border-ink focus:outline-none; }
+    .panel { @apply border border-line bg-white; }
+    .panel-head { @apply border-b border-line bg-sand px-10 py-8; }
+    .tbl { @apply w-full text-left text-sm; }
+    .tbl th { @apply border-b border-line px-5 py-3 font-mono text-xs uppercase tracking-wider text-stone-600; }
+    .tbl td { @apply border-b border-stone-300 px-5 py-4 align-top; }
+}
